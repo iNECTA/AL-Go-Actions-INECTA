@@ -107,8 +107,8 @@ try {
     # read the apps to list
     # $AppFolders = @($envFile.Apps | ForEach-Object {$($_.App + "/app") })
     #$AppFolders = ($envFile.Apps | ForEach-Object {$($_.App + "/app") }) -join ','
-    $AppFolders = $envFile.Apps | ForEach-Object {$($_.App + $_.Branch + "/app")}
-    $TestFolders = $envFile.Apps | ForEach-Object {$($_.App + $_.Branch + "/test")}
+    $AppFolders = @($envFile.Apps | ForEach-Object {$($_.App + $_.Branch + "/app")})
+    $TestFolders = @($envFile.Apps | ForEach-Object {$($_.App + $_.Branch + "/test")})
 
     
     # Write to the AL-GO/setting.JSON file
